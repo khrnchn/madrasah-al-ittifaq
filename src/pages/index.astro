@@ -1,0 +1,337 @@
+---
+import QRCode from 'qrcode';
+import { siWhatsapp } from 'simple-icons';
+import '@fontsource-variable/kufam';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wa = 'https://wa.me/60194486191';
+const waLink = (text: string) => `${wa}?text=${encodeURIComponent(text)}`;
+const waKemasukan = waLink('Assalamualaikum. Saya ingin bertanya tentang kemasukan pelajar baharu.');
+const waInfaq = waLink('Assalamualaikum. Saya ingin bertanya tentang infaq kepada madrasah.');
+
+// Payload of the madrasah's own DuitNow QR (Bank Islam), as listed on sedekah.je. Do not edit: it ends in a checksum.
+const duitnow =
+  '00020201021126420014A000000615000101066033460210MD000719775204829953034585802MY5925MADRASAH AL-ITTIFAQ AL-WA6002MY6275032517458942678860093765399760520177561684227000833860718QR165537736148700763041947';
+const qr = await QRCode.toString(duitnow, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' });
+
+const petals = Array.from({ length: 30 }, (_, i) => {
+  const at = (r: number, deg: number) => {
+    const a = ((deg - 90) * Math.PI) / 180;
+    return [200 + r * Math.cos(a), 200 + r * Math.sin(a)].map((n) => n.toFixed(2));
+  };
+  const mid = i * 12 + 6;
+  return {
+    points: [at(104, mid), at(160, mid - 5.4), at(194, mid), at(160, mid + 5.4)].join(' '),
+    label: at(160, mid),
+    n: i + 1,
+  };
+});
+
+const aktiviti = [
+  { tarikh: '20 Julai 2026', iso: '2026-07-20', apa: 'Lawatan ke Masjid Terapung Yan', di: 'Yan, Kedah' },
+  { tarikh: '25 Mei 2026', iso: '2026-05-25', apa: 'Majlis Anugerah Kecemerlangan 2025', di: 'Dewan madrasah' },
+  { tarikh: '14 September 2025', iso: '2025-09-14', apa: 'Sambutan Maulidur Rasul dan perarakan selawat', di: 'Masjid Assolihin, Pendang' },
+  { tarikh: '11 April 2025', iso: '2025-04-11', apa: 'Majlis sambutan Aidilfitri', di: 'Madrasah' },
+  { tarikh: '11 Februari 2025', iso: '2025-02-11', apa: 'Fun Run bersama keluarga pelajar', di: 'Program madrasah' },
+];
+
+const tujuan = [
+  { label: 'Kemasukan', text: 'Saya ingin bertanya tentang kemasukan pelajar baharu.' },
+  { label: 'Infaq', text: 'Saya ingin bertanya tentang infaq kepada madrasah.' },
+  { label: 'Lawatan', text: 'Saya ingin bertanya tentang lawatan atau program di madrasah.' },
+  { label: 'Lain-lain', text: 'Saya ada pertanyaan untuk pihak madrasah.' },
+];
+
+const title = 'Madrasah Al-Ittifaq Al-Wathoniah, Pendang';
+const description =
+  'Tahfiz, kitab dan akademik di Kampung Batu Menunggol, Pendang, Kedah. Berdiri sejak 1961. Maklumat kemasukan, infaq DuitNow QR dan hubungan WhatsApp.';
+---
+
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffcc14" />
+    <link rel="canonical" href={Astro.site + base.slice(1) + '/'} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site + base.slice(1) + '/'} />
+    <meta property="og:image" content={Astro.site + base.slice(1) + '/og.jpg'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'School',
+        name: 'Madrasah Al-Ittifaq Al-Wathoniah',
+        foundingDate: '1961-08-02',
+        telephone: '+60194486191',
+        email: 'ittifaq6191@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '135B, Kampung Batu Menunggol',
+          addressLocality: 'Pendang',
+          addressRegion: 'Kedah',
+          postalCode: '06700',
+          addressCountry: 'MY',
+        },
+      })}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#kandungan">Terus ke kandungan</a>
+
+    <header class="nav">
+      <a class="nav-name" href="#atas">
+        <img src={`${base}/favicon.svg`} alt="" width="38" height="38" />
+        <span>Al-Ittifaq <span class="wide">Al-Wathoniah</span></span>
+      </a>
+      <nav class="links" aria-label="Utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#pengajian">Pengajian</a>
+        <a href="#kemasukan">Kemasukan</a>
+        <a href="#aktiviti">Aktiviti</a>
+        <a href="#hubungi">Hubungi</a>
+      </nav>
+      <a class="btn dark small" href="#infaq">Infaq</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Menu telefon">
+          <a href="#tentang">Tentang</a>
+          <a href="#pengajian">Pengajian</a>
+          <a href="#kemasukan">Kemasukan</a>
+          <a href="#aktiviti">Aktiviti</a>
+          <a href="#hubungi">Hubungi</a>
+        </nav>
+      </details>
+    </header>
+
+    <main id="kandungan">
+      <section class="hero" id="atas">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-star" id="hero-star">
+          <p lang="ar" dir="rtl">مدرسة<br />الاتفاق<br />الوطنية</p>
+        </div>
+        <div class="hero-text">
+          <h1>Madrasah <span>Al-Ittifaq</span> <span>Al-Wathoniah</span></h1>
+          <p>Tahfiz, kitab dan akademik di Kampung Batu Menunggol, Pendang, Kedah. Berdiri sejak 1961.</p>
+          <div class="actions">
+            <a class="btn dark" href="#infaq">Infaq sekarang</a>
+            <a class="btn line" href="#kemasukan">Lihat syarat kemasukan</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ikat" id="tentang">
+        <div class="stage">
+          <canvas id="ikat-canvas" aria-hidden="true"></canvas>
+          <img
+            id="lambang"
+            src={`${base}/lambang.jpg`}
+            width="600"
+            height="560"
+            alt="Lambang Madrasah Al-Ittifaq Al-Wathoniah: dua segi empat hijau dan kuning yang bersilang, dengan pita bertulis Ilmu Amal Taqwa"
+          />
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h2>Ittifaq bererti sepakat.</h2>
+            <p>Maknanya ada pada nama madrasah, dan bentuknya ada pada lambangnya: dua segi empat yang saling mengikat.</p>
+          </div>
+          <div class="step">
+            <h2>Terikat sejak 1961.</h2>
+            <p>
+              Madrasah ditubuhkan pada 2 Ogos 1961 dan berdaftar dengan JHEAIK (5/61) serta JAKIM (KZAA003). Kampung Batu
+              Menunggol sendiri sudah mengenal pondok sejak awal 1900-an.
+            </p>
+          </div>
+          <div class="step">
+            <h2>Ilmu, amal, taqwa.</h2>
+            <p>
+              Tiga kata pada pita lambang. Madrasah kini dipimpin mudirnya, Haji Mohd Radzi bin Haji Ahmad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pengajian" id="pengajian">
+        <div class="khatam">
+          <figure>
+            <svg id="juzuk" viewBox="0 0 400 400" role="img" aria-label="Tiga puluh kelopak, satu bagi setiap juzuk al-Quran">
+              {
+                petals.map((p) => (
+                  <g class="petal on">
+                    <polygon points={p.points} />
+                    <text x={p.label[0]} y={p.label[1]}>{p.n}</text>
+                  </g>
+                ))
+              }
+            </svg>
+            <figcaption aria-hidden="true"><b id="juzuk-count">30</b><span>juzuk</span></figcaption>
+          </figure>
+          <div>
+            <h2>Empat pelajar, khatam 30 juzuk.</h2>
+            <p>
+              Mereka diraikan di hadapan keluarga pada Majlis Anugerah Kecemerlangan, 25 Mei 2026, bersama penerima hadiah
+              peperiksaan akhir tahun.
+            </p>
+          </div>
+        </div>
+
+        <dl class="bidang">
+          <div>
+            <dt>Tahfiz</dt>
+            <dd>Hafazan al-Quran, hingga khatam 30 juzuk.</dd>
+          </div>
+          <div>
+            <dt>Kitab</dt>
+            <dd>
+              Pengajian kitab dan ilmu agama mengikut tradisi pondok, dengan kelas Bahasa Arab pada hari Ahad.
+            </dd>
+          </div>
+          <div>
+            <dt>Akademik</dt>
+            <dd>Pelajaran kelas dengan peperiksaan akhir tahun. Pelajar tinggal di asrama.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="kemasukan" id="kemasukan">
+        <div class="kemasukan-head">
+          <h2>Kemasukan pelajar baharu</h2>
+          <p>
+            Syarat dan yuran ini daripada pengambilan 2025. Kekosongan terhad, jadi tanya dahulu sebelum datang mendaftar.
+          </p>
+          <a class="btn dark" href={waKemasukan} target="_blank" rel="noopener">Tanya kekosongan di WhatsApp</a>
+        </div>
+        <div class="syarat">
+          <ul>
+            <li>Lelaki</li>
+            <li>Berumur 9 hingga 12 tahun</li>
+            <li>Boleh membaca dan menulis</li>
+            <li>Boleh mematuhi peraturan madrasah</li>
+          </ul>
+          <dl class="yuran">
+            <div><dt>Yuran pendaftaran</dt><dd>RM200</dd></div>
+            <div><dt>Yuran bulanan</dt><dd>RM180</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="aktiviti" id="aktiviti">
+        <h2>Hari-hari di madrasah</h2>
+        <ol>
+          {
+            aktiviti.map((a) => (
+              <li>
+                <time datetime={a.iso}>{a.tarikh}</time>
+                <strong>{a.apa}</strong>
+                <span>{a.di}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="textlink" href="https://www.facebook.com/p/Madrasah-Al-ittifaq-Al-wathoniah-100073568285686/" target="_blank" rel="noopener">
+          Gambar dan berita terkini di Facebook
+        </a>
+      </section>
+
+      <section class="infaq" id="infaq">
+        <div class="infaq-qr">
+          <div class="qr" role="img" aria-label="Kod DuitNow QR Madrasah Al-Ittifaq Al-Wathoniah" set:html={qr} />
+          <p><b>DuitNow QR</b> Bank Islam</p>
+          <a class="btn dark" href={`${base}/duitnow-qr-madrasah-al-ittifaq.jpeg`} download>Muat turun QR</a>
+        </div>
+        <div class="infaq-text">
+          <h2>Infaq untuk madrasah</h2>
+          <p class="lead">
+            Imbas dengan mana-mana aplikasi bank atau e-dompet. Pastikan nama penerima bermula dengan{' '}
+            <b>MADRASAH AL-ITTIFAQ</b> sebelum menekan hantar.
+          </p>
+          <p class="phone-tip">Sedang guna telefon ini? Muat turun QR, kemudian pilih gambarnya dari galeri dalam aplikasi bank.</p>
+
+          <div class="cara">
+            <h3>Pindahan bank</h3>
+            <p class="akaun">0210 5010 0274 64</p>
+            <p>Bank Islam, atas nama Madrasah Al-Ittifaq</p>
+            <button class="btn light small" id="salin" type="button" data-akaun="02105010027464" aria-live="polite">Salin nombor</button>
+          </div>
+          <div class="cara">
+            <h3>Infaq bulanan automatik</h3>
+            <p>
+              Daftar debit terus melalui InfaqPay. RM1 ditolak semasa pendaftaran untuk mengesahkan akaun anda aktif.
+            </p>
+            <a class="btn light small" href="https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang?lang=MY" target="_blank" rel="noopener">
+              Daftar di InfaqPay
+            </a>
+          </div>
+          <p class="nota">
+            QR yang sama tersenarai di <a href="https://sedekah.je/tahfiz/madrasah-al-ittifaq-al-wathoniah" target="_blank" rel="noopener">sedekah.je</a>.
+            Ada soalan tentang infaq? <a href={waInfaq} target="_blank" rel="noopener">WhatsApp madrasah</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="hubungi" id="hubungi">
+        <form id="tanya" action={wa} target="_blank">
+          <h2>Tanya terus di WhatsApp</h2>
+          <fieldset>
+            <legend>Tentang apa?</legend>
+            {
+              tujuan.map((t, i) => (
+                <label>
+                  <input type="radio" name="tujuan" value={t.text} checked={i === 0} />
+                  <span>{t.label}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="nama">
+            Nama anda <small>(pilihan)</small>
+            <input type="text" name="nama" autocomplete="name" maxlength="60" />
+          </label>
+          <p class="mesej" id="mesej">Assalamualaikum. Saya ingin bertanya tentang kemasukan pelajar baharu.</p>
+          <button class="btn dark" type="submit">Buka WhatsApp</button>
+        </form>
+
+        <address>
+          <h2>Datang ke madrasah</h2>
+          <p>135B, Kampung Batu Menunggol,<br />06700 Pendang, Kedah Darul Aman</p>
+          <p>Berdekatan Masjid Batu Menunggul.</p>
+          <p class="arah">
+            <a class="btn line small" href="https://www.google.com/maps/search/?api=1&query=5.972221,100.452754" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn line small" href="https://waze.com/ul?ll=5.972221,100.452754&navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </p>
+          <dl>
+            <div><dt>Telefon</dt><dd><a href="tel:+60194486191">019-448 6191</a><br /><a href="tel:+60124359691">012-435 9691</a></dd></div>
+            <div><dt>E-mel</dt><dd><a href="mailto:ittifaq6191@gmail.com">ittifaq6191@gmail.com</a></dd></div>
+          </dl>
+        </address>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-ar" lang="ar" dir="rtl">مدرسة الاتفاق الوطنية</p>
+      <p>Madrasah Al-Ittifaq Al-Wathoniah, Pendang, Kedah</p>
+      <p class="footer-note">
+        Maklumat laman ini dihimpun daripada papan tanda dan Facebook madrasah, SIMPENI JAKIM, InfaqPay dan sedekah.je.
+        Sahkan dengan madrasah untuk maklumat terkini.
+      </p>
+    </footer>
+
+    <a class="wa" href={waLink('Assalamualaikum. Saya ada pertanyaan untuk pihak madrasah.')} target="_blank" rel="noopener" aria-label="WhatsApp madrasah">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

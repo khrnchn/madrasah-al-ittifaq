@@ -1,0 +1,28 @@
+# Madrasah Al-Ittifaq Al-Wathoniah
+
+Website for the madrasah in Kampung Batu Menunggol, Pendang, Kedah. Built with Astro.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+All page content is in `src/pages/index.astro`. Pushing to `main` deploys to GitHub Pages.
+
+## Where the facts come from
+
+| Fact | Source |
+|---|---|
+| Bank Islam account, phones, JHEAIK 5/61, address 135B | Madrasah signboard |
+| Admission rules, fees (2025 intake), activities, email | [Madrasah Facebook](https://www.facebook.com/p/Madrasah-Al-ittifaq-Al-wathoniah-100073568285686/) |
+| Founding date, mudir, JAKIM code KZAA003 | [EduAgama / SIMPENI](https://eduagama.my/sekolah/madrasah-al-ittifaq-al-wathoniah-pendang/) |
+| DuitNow QR, map pin | [sedekah.je](https://sedekah.je/tahfiz/madrasah-al-ittifaq-al-wathoniah) |
+| Monthly direct debit, crest | [InfaqPay](https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang) |
+| Pondok tradition in the village from the early 1900s | [TV Tarekat](https://www.tvtarekat.com/2020/08/pusat-pengajian-terawal-di-tanah-melayu.html) |
+
+## To confirm with the madrasah
+
+- Current admission fees, age range and vacancies
+- CIMB account number (partly hidden in the signboard photo, so left out)
+- What 2019 on the crest refers to
+- Photos they are happy to publish
