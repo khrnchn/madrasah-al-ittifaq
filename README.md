@@ -13,10 +13,10 @@ All page content is in `src/pages/index.astro`. Pushing to `main` deploys to Git
 
 | Fact | Source |
 |---|---|
-| Bank Islam account, phones, JHEAIK 5/61, address 135B | Madrasah signboard |
+| Bank Islam account, phones, JHEAIK 5/61 | Madrasah signboard |
 | Admission rules, fees (2025 intake), activities, email | [Madrasah Facebook](https://www.facebook.com/p/Madrasah-Al-ittifaq-Al-wathoniah-100073568285686/) |
 | Founded 1961 as a sekolah agama rakyat, current classes (Iqrak, tahfiz, kitab, akademik) | Haji Mohd Radzi, December 2026 |
-| Registration 5/61, dated 2 August 1961 | JHEAIK registration certificate |
+| Registration 5/61, dated 2 August 1961, address No. 135 (the signboard says 135B) | JHEAIK registration certificate |
 | Mudir, JAKIM code KZAA003 | [EduAgama / SIMPENI](https://eduagama.my/sekolah/madrasah-al-ittifaq-al-wathoniah-pendang/) |
 | DuitNow QR, map pin | [sedekah.je](https://sedekah.je/tahfiz/madrasah-al-ittifaq-al-wathoniah) |
 | Monthly direct debit, crest | [InfaqPay](https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang) |
