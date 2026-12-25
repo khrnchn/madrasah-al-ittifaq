@@ -37,6 +37,14 @@ const aktiviti = [
   { tarikh: '11 Februari 2025', iso: '2025-02-11', apa: 'Fun Run bersama keluarga pelajar', di: 'Program madrasah' },
 ];
 
+const menu = [
+  { id: 'tentang', label: 'Tentang' },
+  { id: 'pengajian', label: 'Pengajian' },
+  { id: 'kemasukan', label: 'Kemasukan' },
+  { id: 'aktiviti', label: 'Aktiviti' },
+  { id: 'hubungi', label: 'Hubungi' },
+];
+
 const tujuan = [
   { label: 'Kemasukan', text: 'Saya ingin bertanya tentang kemasukan pelajar baharu.' },
   { label: 'Infaq', text: 'Saya ingin bertanya tentang infaq kepada madrasah.' },
@@ -89,27 +97,20 @@ const description =
   <body>
     <a class="skip" href="#kandungan">Terus ke kandungan</a>
 
-    <header class="nav">
+    <header class="nav" id="nav">
       <a class="nav-name" href="#atas">
-        <img src={`${base}/logo.png`} alt="" width="58" height="55" />
-        <span>Al-Ittifaq <span class="wide">Al-Wathoniah</span></span>
+        <img src={`${base}/logo.png`} alt="" width="46" height="44" />
+        <span>Al-Ittifaq</span>
       </a>
       <nav class="links" aria-label="Utama">
-        <a href="#tentang">Tentang</a>
-        <a href="#pengajian">Pengajian</a>
-        <a href="#kemasukan">Kemasukan</a>
-        <a href="#aktiviti">Aktiviti</a>
-        <a href="#hubungi">Hubungi</a>
+        <span class="marker" aria-hidden="true"></span>
+        {menu.map((m) => <a href={`#${m.id}`}>{m.label}</a>)}
       </nav>
-      <a class="btn dark small" href="#infaq">Infaq</a>
+      <a class="nav-infaq" href="#infaq">Infaq</a>
       <details class="menu">
-        <summary>Menu</summary>
+        <summary aria-label="Menu"><i></i><i></i></summary>
         <nav aria-label="Menu telefon">
-          <a href="#tentang">Tentang</a>
-          <a href="#pengajian">Pengajian</a>
-          <a href="#kemasukan">Kemasukan</a>
-          <a href="#aktiviti">Aktiviti</a>
-          <a href="#hubungi">Hubungi</a>
+          {menu.map((m) => <a href={`#${m.id}`}>{m.label}</a>)}
         </nav>
       </details>
     </header>
@@ -118,11 +119,14 @@ const description =
       <section class="hero" id="atas">
         <canvas id="hero-canvas" role="img" aria-label="Al-Quran terbuka di atas rehal kayu, disinari cahaya pagi dari tingkap"></canvas>
         <div class="hero-text">
-          <h1>Madrasah <span>Al-Ittifaq</span> <span>Al-Wathoniah</span></h1>
-          <p>Tahfiz, kitab dan akademik di Kampung Batu Menunggol, Pendang, Kedah. Berdiri sejak 1961.</p>
+          <h1>Menghafaz <span>al-Quran</span>, mengaji kitab, sejak 1961.</h1>
+          <p>
+            <b>Madrasah Al-Ittifaq Al-Wathoniah</b>, tahfiz berasrama untuk anak lelaki di Kampung Batu Menunggol, Pendang,
+            Kedah.
+          </p>
           <div class="actions">
-            <a class="btn light" href="#infaq">Infaq sekarang</a>
-            <a class="btn ghost" href="#kemasukan">Lihat syarat kemasukan</a>
+            <a class="btn light" href="#kemasukan">Kemasukan pelajar</a>
+            <a class="btn ghost" href="#infaq">Infaq</a>
           </div>
         </div>
       </section>
@@ -160,7 +164,34 @@ const description =
       </section>
 
       <section class="pengajian" id="pengajian">
+        <h2>Tiga bidang pengajian</h2>
+        <p class="intro">Pelajar tinggal di asrama dan mengikuti pengajian tahfiz, kitab dan akademik di madrasah.</p>
+        <div class="bidang">
+          <article>
+            <h3>Tahfiz</h3>
+            <p>Menghafaz al-Quran bersama ustaz, dengan matlamat khatam 30 juzuk.</p>
+          </article>
+          <article>
+            <h3>Kitab</h3>
+            <p>Mengaji kitab dan ilmu agama cara pondok, termasuk kelas Bahasa Arab pada hari Ahad.</p>
+          </article>
+          <article>
+            <h3>Akademik</h3>
+            <p>Pelajaran di kelas, dengan peperiksaan akhir tahun dan hadiah untuk pelajar cemerlang.</p>
+          </article>
+        </div>
+
         <div class="khatam">
+          <div>
+            <h2>Empat pelajar, khatam 30 juzuk.</h2>
+            <p>
+              Mereka diraikan di hadapan keluarga pada Majlis Anugerah Kecemerlangan, 25 Mei 2026, bersama penerima hadiah
+              peperiksaan akhir tahun.
+            </p>
+            <a class="btn line" href="https://www.facebook.com/100073568285686/posts/1017722327356701" target="_blank" rel="noopener">
+              Lihat gambar majlis di Facebook
+            </a>
+          </div>
           <figure>
             <svg id="juzuk" viewBox="0 0 400 400" role="img" aria-label="Tiga puluh kelopak, satu bagi setiap juzuk al-Quran">
               {
@@ -174,31 +205,7 @@ const description =
             </svg>
             <figcaption aria-hidden="true"><b id="juzuk-count">30</b><span>juzuk</span></figcaption>
           </figure>
-          <div>
-            <h2>Empat pelajar, khatam 30 juzuk.</h2>
-            <p>
-              Mereka diraikan di hadapan keluarga pada Majlis Anugerah Kecemerlangan, 25 Mei 2026, bersama penerima hadiah
-              peperiksaan akhir tahun.
-            </p>
-          </div>
         </div>
-
-        <dl class="bidang">
-          <div>
-            <dt>Tahfiz</dt>
-            <dd>Hafazan al-Quran, hingga khatam 30 juzuk.</dd>
-          </div>
-          <div>
-            <dt>Kitab</dt>
-            <dd>
-              Pengajian kitab dan ilmu agama mengikut tradisi pondok, dengan kelas Bahasa Arab pada hari Ahad.
-            </dd>
-          </div>
-          <div>
-            <dt>Akademik</dt>
-            <dd>Pelajaran kelas dengan peperiksaan akhir tahun. Pelajar tinggal di asrama.</dd>
-          </div>
-        </dl>
       </section>
 
       <section class="kemasukan" id="kemasukan">

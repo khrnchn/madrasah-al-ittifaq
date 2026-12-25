@@ -9,9 +9,13 @@ const easeInOut = (t: number) => ((t = clamp(t)), t * t * (3 - 2 * t));
 /* Hero scene is loaded separately so the text never waits for three.js */
 {
   const canvas = document.querySelector<HTMLCanvasElement>('#hero-canvas')!;
-  import('./rehal')
-    .then(({ mountRehal }) => mountRehal(canvas, still))
-    .catch(() => canvas.classList.add('fallback'));
+  const { connection } = navigator as Navigator & { connection?: { saveData: boolean } };
+  if (connection?.saveData) canvas.classList.add('fallback');
+  else {
+    import('./rehal')
+      .then(({ mountRehal }) => mountRehal(canvas, still))
+      .catch(() => canvas.classList.add('fallback'));
+  }
 }
 
 /* Scroll-driven scenes: the crest binding together, and the 30 juzuk ring */
@@ -108,6 +112,42 @@ document.querySelector<HTMLButtonElement>('#salin')!.addEventListener('click', a
   update();
 }
 
-document.querySelectorAll('.menu a').forEach((a) =>
-  a.addEventListener('click', () => a.closest('details')!.removeAttribute('open')),
-);
+/* The floating WhatsApp button steps aside while another WhatsApp action is on screen */
+{
+  const button = document.querySelector('.wa')!;
+  const seen = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    button.classList.toggle('hide', seen.size > 0);
+  });
+  // On phones it would also sit on top of the hero buttons and the crest captions
+  const phone = matchMedia('(max-width: 760px)').matches ? ', .actions, .steps' : '';
+  document.querySelectorAll(`main a[href*="wa.me"], #tanya${phone}`).forEach((el) => observer.observe(el));
+}
+
+/* Nav: clear over the hero, then a compact bar whose marker follows the current section */
+{
+  const nav = document.querySelector<HTMLElement>('#nav')!;
+  const hero = document.querySelector<HTMLElement>('#atas')!;
+  const marker = nav.querySelector<HTMLElement>('.marker')!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.links a')];
+  const menu = nav.querySelector<HTMLDetailsElement>('.menu')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('main > section')];
+  const update = () => {
+    nav.classList.toggle('bar', scrollY > hero.offsetHeight * 0.12);
+    const current = sections.findLast((s) => s.getBoundingClientRect().top < innerHeight * 0.4);
+    const active = links.find((l) => l.hash === `#${current?.id}`);
+    links.forEach((l) => (l === active ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    marker.style.opacity = active ? '1' : '0';
+    if (active) {
+      marker.style.width = `${active.offsetWidth}px`;
+      marker.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  document.fonts.ready.then(update);
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+}
