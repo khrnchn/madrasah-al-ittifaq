@@ -1,101 +1,17 @@
 import { drawKhatam, fitCanvas } from './khatam';
 
 const YELLOW = '#ffcc14';
-const GREEN = '#17803a';
-const BLACK = '#0b0b0a';
 const QUARTER = Math.PI / 4;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 4);
 const easeInOut = (t: number) => ((t = clamp(t)), t * t * (3 - 2 * t));
 
-/* Hero: loose squares turn into a star-and-cross field, spreading from the big khatam */
+/* Hero scene is loaded separately so the text never waits for three.js */
 {
   const canvas = document.querySelector<HTMLCanvasElement>('#hero-canvas')!;
-  const star = document.querySelector<HTMLElement>('#hero-star')!;
-  let view = fitCanvas(canvas);
-  let cx = 0, cy = 0, half = 0, cell = 0;
-  let visible = true, frame = 0;
-  let pointer: [number, number] | null = null;
-  let touch = 0;
-  const start = performance.now();
-
-  const measure = () => {
-    view = fitCanvas(canvas);
-    const c = canvas.getBoundingClientRect();
-    const s = star.getBoundingClientRect();
-    cx = s.left - c.left + s.width / 2;
-    cy = s.top - c.top + s.height / 2;
-    half = s.width / 2 / Math.SQRT2 / 1.12;
-    cell = Math.max(64, Math.min(112, view.width / 13));
-  };
-
-  const draw = (now: number) => {
-    frame = 0;
-    const t = still ? 99 : (now - start) / 1000;
-    const { ctx, width, height } = view;
-    ctx.clearRect(0, 0, width, height);
-
-    touch += ((pointer ? 1 : 0) - touch) * 0.08;
-    // Star tips touch their neighbours only when half = cell / (2 * sqrt 2)
-    const h = cell / (2 * Math.SQRT2);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#d9a500';
-    ctx.beginPath();
-    for (let y = cy % cell - cell; y < height + cell; y += cell) {
-      for (let x = cx % cell - cell; x < width + cell; x += cell) {
-        const dist = Math.hypot(x - cx, y - cy);
-        let angle = QUARTER * easeOut((t - 0.5 - dist / 700) / 1.3);
-        if (pointer && !still) {
-          const near = clamp(1 - Math.hypot(x - pointer[0], y - pointer[1]) / 230);
-          angle += QUARTER * easeInOut(near) * touch;
-        }
-        ctx.rect(x - h, y - h, h * 2, h * 2);
-        for (let i = 0; i < 5; i++) {
-          const a = angle + QUARTER + (i * Math.PI) / 2;
-          const px = x + h * Math.SQRT2 * Math.cos(a);
-          const py = y + h * Math.SQRT2 * Math.sin(a);
-          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        }
-      }
-    }
-    ctx.stroke();
-
-    const turn = easeOut(t / 1.7);
-    ctx.fillStyle = YELLOW;
-    ctx.beginPath();
-    for (const a of [0, QUARTER * turn]) {
-      for (let i = 0; i < 4; i++) {
-        const r = a + QUARTER + (i * Math.PI) / 2;
-        const px = cx + half * 1.12 * Math.SQRT2 * Math.cos(r);
-        const py = cy + half * 1.12 * Math.SQRT2 * Math.sin(r);
-        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-      }
-      ctx.closePath();
-    }
-    ctx.fill();
-    drawKhatam(ctx, {
-      ax: cx, ay: cy, bx: cx, by: cy, half,
-      angle: QUARTER * turn, width: half * 0.17, bind: easeInOut((t - 0.9) / 0.6),
-      a: GREEN, b: BLACK, ground: YELLOW,
-    });
-
-    if (visible && !still && (t < 5 || touch > 0.01 || pointer)) frame = requestAnimationFrame(draw);
-  };
-  const request = () => { if (!frame) frame = requestAnimationFrame(draw); };
-
-  const hero = canvas.parentElement!;
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const c = canvas.getBoundingClientRect();
-    pointer = [e.clientX - c.left, e.clientY - c.top];
-    request();
-  });
-  hero.addEventListener('pointerleave', () => { pointer = null; request(); });
-  new ResizeObserver(() => { measure(); request(); }).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) request(); }).observe(canvas);
-  measure();
-  request();
+  import('./rehal')
+    .then(({ mountRehal }) => mountRehal(canvas, still))
+    .catch(() => canvas.classList.add('fallback'));
 }
 
 /* Scroll-driven scenes: the crest binding together, and the 30 juzuk ring */
@@ -116,11 +32,13 @@ const easeInOut = (t: number) => ((t = clamp(t)), t * t * (3 - 2 * t));
     const { ctx, width, height } = view;
     const join = easeInOut(p / 0.42);
     const settle = easeInOut((p - 0.6) / 0.25);
-    const small = Math.min(width * 0.112, height * 0.125, 82);
+    // 70 is the star's half-width inside the 600x560 crest, so this keeps the whole crest in view
+    const small = 70 * Math.min((width * 0.94) / 600, (height * 0.92) / 560, 1.17);
     const half = Math.min(width, height) * (0.155 + 0.085 * join) * (1 - settle) + small * settle;
     const gap = (1 - join) * half * 1.3;
     const cx = width / 2;
-    const cy = height / 2;
+    // The star sits above the middle of the crest, so it rises as the crest settles
+    const cy = height / 2 - 55 * (small / 70) * settle;
     ctx.clearRect(0, 0, width, height);
     ctx.globalAlpha = 1 - easeInOut((p - 0.8) / 0.1);
     drawKhatam(ctx, {
@@ -129,7 +47,7 @@ const easeInOut = (t: number) => ((t = clamp(t)), t * t * (3 - 2 * t));
       a: '#3f9b46', b: YELLOW, ground: '#000',
     });
     ctx.globalAlpha = 1;
-    // The star sits at (307, 225) in the 600x560 crest, with a half-width of 70
+    // The star's centre is at (307, 225) in the crest
     const scale = small / 70;
     crest.style.width = `${600 * scale}px`;
     crest.style.transform = `translate(${cx - 307 * scale}px, ${cy - 225 * scale}px)`;
@@ -151,12 +69,26 @@ document.querySelector<HTMLButtonElement>('#salin')!.addEventListener('click', a
   const button = e.currentTarget as HTMLButtonElement;
   try {
     await navigator.clipboard.writeText(button.dataset.akaun!);
-    button.textContent = 'Sudah disalin';
+    button.textContent = 'Disalin';
   } catch {
-    button.textContent = 'Tekan lama nombor untuk salin';
+    button.textContent = 'Gagal, salin sendiri';
   }
-  setTimeout(() => (button.textContent = 'Salin nombor'), 2500);
+  setTimeout(() => (button.textContent = 'Salin'), 2500);
 });
+
+/* Full-screen QR for scanning from another phone */
+{
+  const dialog = document.querySelector<HTMLDialogElement>('#qr-penuh')!;
+  const card = document.querySelector<HTMLElement>('#besarkan .duitnow-face')!.parentElement!;
+  const copy = document.createElement('div');
+  copy.className = 'duitnow';
+  copy.innerHTML = card.innerHTML;
+  dialog.prepend(copy);
+  for (const id of ['#besarkan', '#besarkan-2']) {
+    document.querySelector(id)!.addEventListener('click', () => dialog.showModal());
+  }
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+}
 
 /* WhatsApp message builder */
 {

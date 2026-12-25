@@ -14,7 +14,7 @@ const waInfaq = waLink('Assalamualaikum. Saya ingin bertanya tentang infaq kepad
 // Payload of the madrasah's own DuitNow QR (Bank Islam), as listed on sedekah.je. Do not edit: it ends in a checksum.
 const duitnow =
   '00020201021126420014A000000615000101066033460210MD000719775204829953034585802MY5925MADRASAH AL-ITTIFAQ AL-WA6002MY6275032517458942678860093765399760520177561684227000833860718QR165537736148700763041947';
-const qr = await QRCode.toString(duitnow, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' });
+const qr = await QRCode.toString(duitnow, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#ed2c67' } });
 
 const petals = Array.from({ length: 30 }, (_, i) => {
   const at = (r: number, deg: number) => {
@@ -56,9 +56,9 @@ const description =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffcc14" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={Astro.site + base.slice(1) + '/'} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ms_MY" />
     <meta property="og:title" content={title} />
@@ -91,7 +91,7 @@ const description =
 
     <header class="nav">
       <a class="nav-name" href="#atas">
-        <img src={`${base}/favicon.svg`} alt="" width="38" height="38" />
+        <img src={`${base}/logo.png`} alt="" width="58" height="55" />
         <span>Al-Ittifaq <span class="wide">Al-Wathoniah</span></span>
       </a>
       <nav class="links" aria-label="Utama">
@@ -116,16 +116,13 @@ const description =
 
     <main id="kandungan">
       <section class="hero" id="atas">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-star" id="hero-star">
-          <p lang="ar" dir="rtl">مدرسة<br />الاتفاق<br />الوطنية</p>
-        </div>
+        <canvas id="hero-canvas" role="img" aria-label="Al-Quran terbuka di atas rehal kayu, disinari cahaya pagi dari tingkap"></canvas>
         <div class="hero-text">
           <h1>Madrasah <span>Al-Ittifaq</span> <span>Al-Wathoniah</span></h1>
           <p>Tahfiz, kitab dan akademik di Kampung Batu Menunggol, Pendang, Kedah. Berdiri sejak 1961.</p>
           <div class="actions">
-            <a class="btn dark" href="#infaq">Infaq sekarang</a>
-            <a class="btn line" href="#kemasukan">Lihat syarat kemasukan</a>
+            <a class="btn light" href="#infaq">Infaq sekarang</a>
+            <a class="btn ghost" href="#kemasukan">Lihat syarat kemasukan</a>
           </div>
         </div>
       </section>
@@ -210,7 +207,7 @@ const description =
           <p>
             Syarat dan yuran ini daripada pengambilan 2025. Kekosongan terhad, jadi tanya dahulu sebelum datang mendaftar.
           </p>
-          <a class="btn dark" href={waKemasukan} target="_blank" rel="noopener">Tanya kekosongan di WhatsApp</a>
+          <a class="btn light" href={waKemasukan} target="_blank" rel="noopener">Tanya kekosongan di WhatsApp</a>
         </div>
         <div class="syarat">
           <ul>
@@ -245,31 +242,49 @@ const description =
       </section>
 
       <section class="infaq" id="infaq">
-        <div class="infaq-qr">
-          <div class="qr" role="img" aria-label="Kod DuitNow QR Madrasah Al-Ittifaq Al-Wathoniah" set:html={qr} />
-          <p><b>DuitNow QR</b> Bank Islam</p>
-          <a class="btn dark" href={`${base}/duitnow-qr-madrasah-al-ittifaq.jpeg`} download>Muat turun QR</a>
-        </div>
-        <div class="infaq-text">
+        <div class="infaq-head">
           <h2>Infaq untuk madrasah</h2>
-          <p class="lead">
+          <p>
             Imbas dengan mana-mana aplikasi bank atau e-dompet. Pastikan nama penerima bermula dengan{' '}
             <b>MADRASAH AL-ITTIFAQ</b> sebelum menekan hantar.
           </p>
-          <p class="phone-tip">Sedang guna telefon ini? Muat turun QR, kemudian pilih gambarnya dari galeri dalam aplikasi bank.</p>
+        </div>
 
-          <div class="cara">
-            <h3>Pindahan bank</h3>
-            <p class="akaun">0210 5010 0274 64</p>
-            <p>Bank Islam, atas nama Madrasah Al-Ittifaq</p>
-            <button class="btn light small" id="salin" type="button" data-akaun="02105010027464" aria-live="polite">Salin nombor</button>
+        <div class="infaq-qr">
+          <button class="duitnow" id="besarkan" type="button" aria-label="Besarkan DuitNow QR Madrasah Al-Ittifaq Al-Wathoniah">
+            <span class="duitnow-face">
+              <img src={`${base}/duitnow-qr-logo.png`} alt="DuitNow QR" width="215" height="234" />
+              <span class="qr" set:html={qr} />
+              <span class="duitnow-name">Madrasah Al-Ittifaq Al-Wathoniah</span>
+            </span>
+            <span class="duitnow-banner">Malaysia National QR</span>
+          </button>
+          <div class="qr-actions">
+            <button class="btn line small" id="besarkan-2" type="button">Besarkan QR</button>
+            <a class="btn dark small" href={`${base}/duitnow-qr-madrasah-al-ittifaq.jpeg`} download>Muat turun</a>
           </div>
-          <div class="cara">
+          <p class="phone-tip">Sedang guna telefon ini? Muat turun QR, kemudian pilih gambarnya dari galeri dalam aplikasi bank.</p>
+        </div>
+
+        <div class="infaq-lain">
+          <div class="panel">
+            <h3>Akaun bank</h3>
+            <div class="akaun">
+              <img src={`${base}/bank-islam.svg`} alt="" width="48" height="48" />
+              <div>
+                <p>Bank Islam</p>
+                <p class="nombor">0210 5010 0274 64</p>
+                <p>Madrasah Al-Ittifaq</p>
+              </div>
+              <button class="btn dark small" id="salin" type="button" data-akaun="02105010027464" aria-live="polite">Salin</button>
+            </div>
+          </div>
+          <div class="panel">
             <h3>Infaq bulanan automatik</h3>
             <p>
               Daftar debit terus melalui InfaqPay. RM1 ditolak semasa pendaftaran untuk mengesahkan akaun anda aktif.
             </p>
-            <a class="btn light small" href="https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang?lang=MY" target="_blank" rel="noopener">
+            <a class="btn line small" href="https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang?lang=MY" target="_blank" rel="noopener">
               Daftar di InfaqPay
             </a>
           </div>
@@ -278,6 +293,10 @@ const description =
             Ada soalan tentang infaq? <a href={waInfaq} target="_blank" rel="noopener">WhatsApp madrasah</a>.
           </p>
         </div>
+
+        <dialog id="qr-penuh" aria-label="DuitNow QR Madrasah Al-Ittifaq Al-Wathoniah">
+          <form method="dialog"><button class="btn light small">Tutup</button></form>
+        </dialog>
       </section>
 
       <section class="hubungi" id="hubungi">

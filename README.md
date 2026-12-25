@@ -18,6 +18,8 @@ All page content is in `src/pages/index.astro`. Pushing to `main` deploys to Git
 | Founding date, mudir, JAKIM code KZAA003 | [EduAgama / SIMPENI](https://eduagama.my/sekolah/madrasah-al-ittifaq-al-wathoniah-pendang/) |
 | DuitNow QR, map pin | [sedekah.je](https://sedekah.je/tahfiz/madrasah-al-ittifaq-al-wathoniah) |
 | Monthly direct debit, crest | [InfaqPay](https://infaqpay.my/go/madrasahalittifaqalwathoniahpendang) |
+| Ayat on the hero Quran (Al-Fatihah, Al-Baqarah 1-5) | [quran.com API](https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=1), stored in `src/scripts/ayat.json`. Do not edit by hand. |
+| DuitNow card design, bank logo | [sedekah-je](https://github.com/khrnchn/sedekah-je) |
 | Pondok tradition in the village from the early 1900s | [TV Tarekat](https://www.tvtarekat.com/2020/08/pusat-pengajian-terawal-di-tanah-melayu.html) |
 
 ## To confirm with the madrasah
