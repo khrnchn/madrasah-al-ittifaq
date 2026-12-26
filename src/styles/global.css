@@ -122,9 +122,11 @@ dd { margin: 0; }
 .kemasukan-head p { margin: 1.4rem 0 2rem; font-size: 1.25rem; max-width: 38ch; }
 .syarat li { font: 650 clamp(1.35rem, 2.3vw, 1.9rem)/1.25 var(--display); padding: 1rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.35); }
 .syarat li:first-child { padding-top: 0.4rem; }
-.yuran { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.25rem; }
-.yuran dt { font: 550 1.0625rem/1.4 'Hanken Grotesk Variable', sans-serif; }
-.yuran dd { font: 850 clamp(2.6rem, 5vw, 4.75rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.yuran { display: grid; gap: 1rem; margin-top: 2.25rem; }
+.yuran div { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.yuran dt { font: 550 1.125rem/1.4 'Hanken Grotesk Variable', sans-serif; }
+.yuran dt span { display: block; font-size: 1rem; font-weight: 400; }
+.yuran dd { font: 850 clamp(2.4rem, 4vw, 3.75rem)/1.1 var(--display); letter-spacing: -0.03em; }
 
 .aktiviti ol { margin: 3rem 0 2.5rem; }
 .aktiviti li { display: grid; grid-template-columns: 14rem 1fr auto; gap: 0.25rem 2rem; align-items: baseline; padding: 1.35rem 0; border-top: 1px solid #c9c9c4; }

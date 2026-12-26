@@ -13,8 +13,9 @@ All page content is in `src/pages/index.astro`. Pushing to `main` deploys to Git
 
 | Fact | Source |
 |---|---|
-| Bank Islam account, phones, JHEAIK 5/61 | Madrasah signboard |
-| Admission rules, fees (2025 intake), activities, email | [Madrasah Facebook](https://www.facebook.com/p/Madrasah-Al-ittifaq-Al-wathoniah-100073568285686/) |
+| Bank Islam account number and holder name, fees | Haji Mohd Radzi, December 2026 |
+| Phones, JHEAIK 5/61 | Madrasah signboard |
+| Admission rules (2025 intake), activities, email | [Madrasah Facebook](https://www.facebook.com/p/Madrasah-Al-ittifaq-Al-wathoniah-100073568285686/) |
 | Founded 1961 as a sekolah agama rakyat, current classes (Iqrak, tahfiz, kitab, akademik) | Haji Mohd Radzi, December 2026 |
 | Registration 5/61, dated 2 August 1961, address No. 135 (the signboard says 135B) | JHEAIK registration certificate |
 | Mudir, JAKIM code KZAA003 | [EduAgama / SIMPENI](https://eduagama.my/sekolah/madrasah-al-ittifaq-al-wathoniah-pendang/) |
@@ -25,7 +26,7 @@ All page content is in `src/pages/index.astro`. Pushing to `main` deploys to Git
 
 ## To confirm with the madrasah
 
-- Current admission fees, age range and vacancies
+- Current age range and vacancies
 - CIMB account number (partly hidden in the signboard photo, so left out)
 - What 2019 on the crest refers to
 - Photos they are happy to publish
